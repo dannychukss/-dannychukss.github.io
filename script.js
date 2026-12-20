@@ -1,0 +1,10 @@
+const menuButton=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav-links");
+if(menuButton&&nav){menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");}));}
+const filters=document.querySelectorAll(".filter-button"),cards=document.querySelectorAll(".project-card[data-category]");
+filters.forEach(btn=>btn.addEventListener("click",()=>{const f=btn.dataset.filter;filters.forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));cards.forEach(card=>card.classList.toggle("is-hidden",f!=="all"&&!card.dataset.category.split(" ").includes(f)));}));
+const toggle=document.getElementById("themeToggle"),saved=localStorage.getItem("daniel-portfolio-accent");
+if(saved==="violet")document.documentElement.dataset.accent="violet";
+function syncAccent(){if(toggle){const v=document.documentElement.dataset.accent==="violet";toggle.textContent=v?"ACCENT: VIOLET ◈":"ACCENT: LIME ◈";}}
+syncAccent();if(toggle)toggle.addEventListener("click",()=>{const v=document.documentElement.dataset.accent==="violet";if(v)delete document.documentElement.dataset.accent;else document.documentElement.dataset.accent="violet";localStorage.setItem("daniel-portfolio-accent",v?"lime":"violet");syncAccent();});
+const reveal=document.querySelectorAll(".reveal");if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}}),{threshold:.12});reveal.forEach(el=>io.observe(el));}else reveal.forEach(el=>el.classList.add("visible"));
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
